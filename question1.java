@@ -1,0 +1,50 @@
+
+class Node {
+    int val;
+    Node next;
+    Node prev;
+
+    Node(int val) {
+        this.val = val;
+        this.next = null;
+        this.prev = null;
+    }
+}
+
+public class question1 {
+
+    static void printForward(Node head) {
+        Node temp = head;
+
+        while (temp != null) {
+            System.out.print(temp.val + " <-> ");
+            temp = temp.next;
+        }
+
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+
+        Node head = null;
+        Node prev = null;
+
+        int n = 5;
+
+        for (int i = 1; i <= n; i++) {
+
+            Node newNode = new Node(i * 10);
+
+            if (head == null) {
+                head = newNode;
+            } else {
+                prev.next = newNode;
+                newNode.prev = prev;
+            }
+
+            prev = newNode;
+        }
+
+        printForward(head);
+    }
+}

@@ -16,17 +16,17 @@ public class question13{
 
     static Node insertBeg(Node head) {
 
-        // Create a new node
+        
         Node newNode = new Node(999);
 
-        // Connect new node to old head
+        
         newNode.next = head;
 
         if (head != null) {
             head.prev = newNode;
         }
 
-        // Update head
+       
         head = newNode;
 
         return head;
@@ -50,7 +50,7 @@ public class question13{
 
         int n = 5;
 
-        // Create original list
+        
         for (int i = 1; i <= n; i++) {
 
             Node newNode = new Node(i * 10);
